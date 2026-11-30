@@ -664,3 +664,13 @@ main section[id]:not(#vitrine){scroll-margin-top:calc(12px - clamp(44px,6.5vw,84
  .hero .hero__bg{background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 52%,rgba(0,0,0,.7) 78vw,rgba(0,0,0,.75) 100%),url(fotos/hero-bg-640.webp) center 0/100% auto no-repeat #000!important}
  .hero{padding-top:max(250px,72vw)!important}
 }
+
+/* ===== aviso de cookies (LGPD) ===== */
+.cc{position:fixed;left:18px;bottom:18px;z-index:250;width:min(420px,100% - 36px);display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:18px;background:rgba(10,10,10,.96);border:1px solid var(--red);box-shadow:0 18px 50px -12px rgba(0,0,0,.8);backdrop-filter:blur(10px)}
+.cc[hidden]{display:none}
+.cc p{font-size:13.5px;line-height:1.5;color:var(--txt)}
+.cc__btns{display:flex;gap:10px}
+.cc__btns button{flex:1;min-height:42px;border-radius:999px;font-weight:800;font-size:14px}
+.cc__ok{background:#1fa855;border:2px solid var(--red);color:#fff}
+.cc__no{border:2px solid var(--line2);color:var(--txt)}
+@media (max-width:520px){.cc{left:10px;right:10px;bottom:10px;width:auto}.cc-on .wa{bottom:calc(10px + 130px)}}

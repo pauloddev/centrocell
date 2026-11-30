@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Google Tag Manager / gtag (conta do cliente) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTF8D2HF"></script>
+<!-- Google Tag Manager (conta do cliente) com Consent Mode: começa negado e só libera após o aceite (LGPD) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var ccv=null;try{ccv=localStorage.getItem('cc_consent')}catch(e){}
+  gtag('consent','default',{ad_storage:ccv==='granted'?'granted':'denied',ad_user_data:ccv==='granted'?'granted':'denied',ad_personalization:ccv==='granted'?'granted':'denied',analytics_storage:ccv==='granted'?'granted':'denied',wait_for_update:500});
   gtag('js', new Date());
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTF8D2HF"></script>
 <title>Centro Cell Sorocaba | Assistência técnica de celular e leva e traz</title>
 <meta name="description" content="Assistência técnica de celulares e tablets no Centro de Sorocaba: conserto na hora, sistema leva e traz e garantia. iPhone e Android. 5 estrelas no Google com mais de 3,4 mil avaliações.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -53,9 +55,10 @@
 }
 </script>
 <link rel="preload" href="assets/img/logo-640.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=20261126a">
+<link rel="stylesheet" href="assets/style.css?v=20261126b">
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTF8D2HF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip" href="#inicio">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -554,6 +557,20 @@
   <button class="wa__btn" type="button" aria-label="Falar no WhatsApp" aria-expanded="false" aria-controls="wa-menu"><svg aria-hidden="true"><use href="#i-wa"/></svg></button>
 </div>
 
-<script src="assets/script.js?v=20261126a" defer></script>
+<div class="cc" id="cc" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para medir o uso do site e melhorar sua experiência, conforme a LGPD. Você pode aceitar ou recusar.</p>
+  <div class="cc__btns"><button type="button" class="cc__no" id="cc-no">Recusar</button><button type="button" class="cc__ok" id="cc-ok">Aceitar</button></div>
+</div>
+<script>
+(function(){var b=document.getElementById('cc'),v=null;try{v=localStorage.getItem('cc_consent')}catch(e){}
+if(!b||v)return;b.hidden=false;document.body.classList.add('cc-on');
+function set(g){try{localStorage.setItem('cc_consent',g)}catch(e){}
+var s=g==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});
+b.hidden=true;document.body.classList.remove('cc-on')}
+document.getElementById('cc-ok').onclick=function(){set('granted')};
+document.getElementById('cc-no').onclick=function(){set('denied')}})();
+</script>
+
+<script src="assets/script.js?v=20261126b" defer></script>
 </body>
 </html>
